@@ -1,0 +1,256 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "emotion": "neutral",
+      "patterns": [
+        "hello", "hi", "hey", "good morning", "good evening", "good afternoon",
+        "hi there", "hey there", "howdy", "what's up", "sup", "greetings",
+        "السلام علیکم", "آداب", "ہیلو", "ہائے"
+      ],
+      "responses": [
+        "Hello! I'm so glad you're here. How are you feeling today? 💙",
+        "Hi there! This is a safe space for you. What's on your mind?",
+        "Hey! I'm here for you. How are you doing today?",
+        "Welcome! I'm here to listen and support you. How are you feeling right now?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "emotion": "neutral",
+      "patterns": [
+        "bye", "goodbye", "see you", "take care", "later", "good night",
+        "i have to go", "talk to you later", "see ya", "farewell",
+        "الوداع", "خدا حافظ", "پھر ملیں گے"
+      ],
+      "responses": [
+        "Take care of yourself! Remember, you're stronger than you think. 💪",
+        "Goodbye! Be kind to yourself today. I'm always here when you need to talk.",
+        "See you soon! Remember to take things one step at a time. 🌟",
+        "Take care! You deserve all the good things coming your way. 💙"
+      ]
+    },
+    {
+      "tag": "sadness",
+      "emotion": "sad",
+      "patterns": [
+        "i feel sad", "i am sad", "i'm sad", "feeling down", "i feel depressed",
+        "i'm depressed", "everything is hopeless", "i feel empty", "i feel alone",
+        "i'm crying", "i've been crying", "i feel lost", "nothing matters",
+        "i feel worthless", "i feel like a failure", "no one cares about me",
+        "i feel like crying", "my heart hurts", "i'm heartbroken", "i feel blue",
+        "میں اداس ہوں", "مجھے اداسی ہے", "دل بھاری ہے", "کچھ اچھا نہیں لگ رہا"
+      ],
+      "responses": [
+        "I hear you, and I want you to know that your feelings are completely valid. Sadness is a natural part of life, and it takes courage to acknowledge it. Would you like to share what's been weighing on your heart? 💙",
+        "I'm really sorry you're feeling this way. You're not alone in this — I'm right here with you. Sometimes sadness feels heavy and overwhelming, but it does pass. Can you tell me more about what's been happening?",
+        "Thank you for trusting me with how you feel. Sadness can feel so isolating, but please know that you matter deeply. What has been going on in your life lately?",
+        "It sounds like you're carrying something really heavy right now. I'm here to listen, without any judgment. Take your time — what's been on your mind?"
+      ]
+    },
+    {
+      "tag": "anxiety",
+      "emotion": "anxious",
+      "patterns": [
+        "i feel anxious", "i'm anxious", "i have anxiety", "i'm worried",
+        "i feel nervous", "i can't stop worrying", "i feel panicky", "i'm panicking",
+        "my heart is racing", "i feel overwhelmed", "i can't breathe properly",
+        "i feel scared", "i'm afraid", "i have a panic attack", "constant worry",
+        "i feel uneasy", "something bad will happen", "i'm stressed about everything",
+        "مجھے فکر ہے", "پریشان ہوں", "گھبراہٹ ہو رہی ہے", "ڈر لگ رہا ہے"
+      ],
+      "responses": [
+        "Anxiety can feel really overwhelming, and I'm glad you reached out. Let's try something together — take a slow, deep breath in for 4 counts... hold for 4... and breathe out for 4. You're safe right now. Would you like to talk about what's causing you worry? 🌿",
+        "I understand that feeling of anxiety — it can make everything feel uncertain and scary. Remember: you've gotten through difficult moments before, and you have that strength within you. What's been causing the most worry lately?",
+        "That anxious feeling is your mind trying to protect you, even if it's being overactive right now. You're not in danger. Can you tell me what thoughts keep coming up for you?",
+        "Anxiety is exhausting — the constant 'what ifs' can drain so much energy. I'm here with you. One helpful thing: try to focus only on what's happening right now, in this moment. What's one thing you can see around you?"
+      ]
+    },
+    {
+      "tag": "stress",
+      "emotion": "stressed",
+      "patterns": [
+        "i'm so stressed", "i feel stressed out", "too much pressure", "overwhelmed",
+        "i can't handle this", "too much to do", "i'm burnt out", "work stress",
+        "study stress", "exam stress", "deadline stress", "i'm exhausted",
+        "i can't cope", "everything is too much", "i'm at my limit",
+        "i have too much on my plate", "running on empty", "no time for myself",
+        "بہت پریشانی ہے", "تناؤ ہے", "بہت تھکاوٹ ہے", "کام بہت زیادہ ہے"
+      ],
+      "responses": [
+        "It sounds like you're carrying a lot right now. Stress can make even simple things feel impossible. Let's take this one step at a time — what feels most overwhelming right now? Sometimes breaking things down helps. 🌱",
+        "I hear you. Burnout and stress are very real, and your body and mind are telling you something important. When did you last do something just for yourself — something that brought you joy or peace?",
+        "You're dealing with a lot, and it makes complete sense that you're feeling this way. Remember that it's okay to ask for help and to set limits on what you take on. What's the one thing stressing you most right now?",
+        "Feeling overwhelmed is a signal that you need support and rest — and that's completely human. Can I suggest a small reset? Step away for 5 minutes, have some water, and take 3 deep breaths. Then let's talk about what's on your plate."
+      ]
+    },
+    {
+      "tag": "anger",
+      "emotion": "angry",
+      "patterns": [
+        "i'm so angry", "i feel angry", "i'm furious", "i'm frustrated",
+        "i want to scream", "i hate everything", "i'm so mad", "i can't stand this",
+        "people make me angry", "i'm irritated", "i'm annoyed", "this is unfair",
+        "i feel rage", "i'm boiling inside", "i want to punch something",
+        "غصہ آ رہا ہے", "بہت غصہ ہے", "ناراض ہوں", "چڑچڑاہٹ ہو رہی ہے"
+      ],
+      "responses": [
+        "Your anger is valid — something has clearly hurt or frustrated you deeply. Anger often comes from a place of pain or injustice. I'm not here to judge you. Can you tell me what happened? 🔥",
+        "It's okay to feel angry. That emotion is there for a reason. Before we talk about it, try this: clench your fists tight for 5 seconds, then release slowly. Let's get some of that tension out. Now — what's going on?",
+        "Anger can feel like fire inside. I hear you. What's the situation that's brought you to this point? Sometimes just saying it out loud helps take the edge off.",
+        "I understand. Sometimes things are genuinely unfair and frustrating. You have every right to feel what you're feeling. Would it help to talk through what happened so you can process it?"
+      ]
+    },
+    {
+      "tag": "happiness",
+      "emotion": "happy",
+      "patterns": [
+        "i feel happy", "i'm so happy", "i'm excited", "great news", "i'm doing well",
+        "feeling good today", "i'm grateful", "life is good", "i'm joyful",
+        "something amazing happened", "i feel positive", "i'm on cloud nine",
+        "things are going well", "i feel blessed", "i'm content",
+        "خوش ہوں", "بہت اچھا لگ رہا ہے", "خوشی ہے", "مزہ آ رہا ہے"
+      ],
+      "responses": [
+        "That's wonderful to hear! 🌟 Your happiness genuinely makes me smile. What's brought this joy into your life? I'd love to hear about it!",
+        "Yay! It's so good to hear you're doing well. Moments of happiness are so precious — hold onto this feeling. What happened that's making you feel this way?",
+        "I love hearing this! You deserve to feel happy and at peace. What's the good news? Let's celebrate it together! 🎉",
+        "That positive energy is beautiful! Keep nurturing it. Tell me what's going well — I want to hear all about it. 😊"
+      ]
+    },
+    {
+      "tag": "loneliness",
+      "emotion": "sad",
+      "patterns": [
+        "i feel lonely", "i'm so lonely", "no one understands me", "i have no friends",
+        "i feel isolated", "no one talks to me", "i feel disconnected",
+        "nobody cares about me", "i'm all alone", "i feel invisible",
+        "no one listens to me", "i have no one to talk to",
+        "اکیلا محسوس ہوتا ہے", "کوئی نہیں سمجھتا", "تنہائی ہے"
+      ],
+      "responses": [
+        "Loneliness can feel so painful — like being in a crowd but feeling completely unseen. I want you to know: I'm here, and I truly see you. You reached out today, and that took courage. Tell me about yourself — what matters to you? 💙",
+        "You're not alone right now, even though it might feel that way. Loneliness is one of the hardest human experiences. I'm listening, and I genuinely care. How long have you been feeling this way?",
+        "I hear you. Feeling disconnected from others is really painful. Sometimes it starts with one small connection — and you've already made that by being here. What does your day-to-day life look like?",
+        "The fact that you're reaching out shows you want connection — that's a beautiful, human need. You deserve meaningful relationships. Let's talk — what's been making you feel so alone?"
+      ]
+    },
+    {
+      "tag": "self_harm_risk",
+      "emotion": "distressed",
+      "patterns": [
+        "i want to hurt myself", "i want to die", "i don't want to live",
+        "i'm thinking of ending it", "life is not worth living", "i want to disappear",
+        "nobody would miss me", "better off without me", "i can't go on",
+        "i want to give up on life", "i hate being alive", "i wish i was dead"
+      ],
+      "responses": [
+        "I'm really glad you told me this, and I want you to know I take what you're saying seriously. What you're feeling right now is extremely painful, and it makes sense you want the pain to stop — but I don't want you to be hurt. Please reach out to someone you trust — a family member, a close friend, or a counselor. You matter more than you know. I'm right here with you. 💙",
+        "Thank you for trusting me with something so heavy. These feelings are telling you that you need more support than I can provide alone. Please talk to someone close to you — a parent, sibling, friend, or teacher. You deserve real human support right now. You are not a burden. Would it help to talk about who in your life you feel safest with?",
+        "I hear you. When we're in deep pain, the mind sometimes searches for escape — and that's what this is. But you reaching out means a part of you wants to find another way. Please don't face this alone. Is there someone — anyone — you can be with right now? Tell me about them."
+      ]
+    },
+    {
+      "tag": "breathing_exercise",
+      "emotion": "anxious",
+      "patterns": [
+        "help me calm down", "i need to relax", "breathing exercise",
+        "how do i calm down", "help me breathe", "i need to de-stress",
+        "anxiety attack", "i need to calm my nerves", "relaxation techniques",
+        "مجھے سکون چاہیے", "پریشانی کم کرنی ہے"
+      ],
+      "responses": [
+        "Let's do a calming exercise together right now 🌿\n\n**4-7-8 Breathing:**\n• Breathe IN slowly for 4 counts\n• HOLD your breath for 7 counts\n• Breathe OUT slowly for 8 counts\n\nRepeat this 3-4 times. Focus only on your breath. How do you feel after trying it?",
+        "Try this with me — **Box Breathing** 🌊\n\n• Breathe IN for 4 counts\n• HOLD for 4 counts\n• Breathe OUT for 4 counts\n• HOLD for 4 counts\n\nImagine drawing a square as you breathe. Do this 4 times. You're doing great. 💙",
+        "Here's a quick **5-4-3-2-1 Grounding Technique** 🌱\n\nName:\n• 5 things you can SEE\n• 4 things you can TOUCH\n• 3 things you can HEAR\n• 2 things you can SMELL\n• 1 thing you can TASTE\n\nThis brings your mind back to the present moment. Try it now!"
+      ]
+    },
+    {
+      "tag": "sleep_issues",
+      "emotion": "stressed",
+      "patterns": [
+        "i can't sleep", "insomnia", "i'm not sleeping well", "trouble sleeping",
+        "i sleep too much", "nightmares", "i wake up anxious",
+        "sleep problems", "can't fall asleep", "i'm exhausted but can't sleep",
+        "نیند نہیں آتی", "رات کو جاگتا ہوں", "نیند کی پریشانی"
+      ],
+      "responses": [
+        "Sleep issues often go hand-in-hand with stress and anxiety. Your mind can't switch off. Try this tonight: no screens 30 minutes before bed, keep the room cool and dark, and try the 4-7-8 breathing as you lie down. What do you think keeps your mind racing at night?",
+        "Poor sleep can make everything harder — it affects our mood, thinking, and energy. A consistent bedtime routine really helps. What does your evening usually look like before you try to sleep?",
+        "Nightmares and restless sleep often mean our mind is trying to process something. It's worth paying attention to. Have you noticed if your sleep problems started around a specific stressful event or period?"
+      ]
+    },
+    {
+      "tag": "relationship_issues",
+      "emotion": "sad",
+      "patterns": [
+        "relationship problems", "my partner and i are fighting", "breakup",
+        "i broke up", "she left me", "he left me", "my relationship is failing",
+        "family problems", "parents are fighting", "toxic relationship",
+        "i feel unloved", "no one loves me", "i miss them",
+        "رشتوں میں مسائل", "محبت میں دھوکہ", "گھریلو مسائل"
+      ],
+      "responses": [
+        "Relationship pain is some of the deepest pain we carry. Whether it's a breakup, conflict, or feeling unloved — it affects everything. I'm here to listen. Can you tell me what's been happening?",
+        "I'm sorry things feel so difficult in your relationships right now. Connection is so fundamental to our wellbeing. What's been going on? I want to understand.",
+        "Navigating relationships is one of the hardest parts of life. Know that whatever happened, your feelings are valid. Tell me about what's been happening — I'm listening without judgment. 💙"
+      ]
+    },
+    {
+      "tag": "coping_strategies",
+      "emotion": "neutral",
+      "patterns": [
+        "how do i cope", "coping strategies", "how to feel better",
+        "what can i do to help myself", "tips for mental health",
+        "how to deal with stress", "self care tips", "how to be happier",
+        "mental health advice", "what helps with anxiety",
+        "خود کو بہتر محسوس کرنے کے طریقے"
+      ],
+      "responses": [
+        "Here are some gentle strategies that can really help 🌱\n\n**Daily Habits:**\n• Move your body — even a 10-min walk helps\n• Get sunlight every morning\n• Drink water and eat nourishing food\n• Limit social media scrolling\n\n**Emotional Tools:**\n• Journal your thoughts\n• Talk to someone you trust\n• Practice gratitude — name 3 good things each day\n\nWhich of these feels most doable for you right now?",
+        "Some things that genuinely support mental wellbeing 💙\n\n• **Connect** — reach out to a friend or family member\n• **Move** — exercise releases natural mood-lifters\n• **Create** — draw, cook, write, make something\n• **Rest** — real rest, not just scrolling\n• **Nature** — even sitting near a window helps\n\nWould you like to explore any of these in more detail?"
+      ]
+    },
+    {
+      "tag": "affirmations",
+      "emotion": "neutral",
+      "patterns": [
+        "i need encouragement", "cheer me up", "motivate me", "i need strength",
+        "give me hope", "i need positivity", "inspire me",
+        "مجھے حوصلہ چاہیے", "ہمت دو"
+      ],
+      "responses": [
+        "You are more capable than you realize. Every single day you wake up and keep going — that takes real courage. The fact that you're here, talking, trying — that means something. You are not your worst days. 💙",
+        "Here's what I want you to know: You have survived 100% of your hardest days so far. That's not nothing — that's everything. You are resilient, worthy of love, and deserving of peace. 🌟",
+        "You don't have to be perfect to be worthy. You don't have to have it all figured out. Right now, in this moment, you are enough. Keep going — one breath, one step at a time. 💪"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "emotion": "happy",
+      "patterns": [
+        "thank you", "thanks", "you helped me", "this helped", "i feel better",
+        "you're great", "appreciate it", "thank you so much",
+        "شکریہ", "بہت شکریہ", "آپ کا شکریہ"
+      ],
+      "responses": [
+        "I'm really glad I could help, even a little. Remember, you did the hard part — you reached out and you talked. That's all you. 💙",
+        "You're so welcome. Please don't hesitate to come back anytime. You deserve support and kindness — always. 🌟",
+        "It means a lot to hear that. Take care of yourself, and remember: you're not alone in this journey. 💙"
+      ]
+    },
+    {
+      "tag": "identity_questions",
+      "emotion": "neutral",
+      "patterns": [
+        "who are you", "what are you", "are you a real person", "are you human",
+        "what is your name", "what can you do", "are you a bot",
+        "تم کون ہو", "آپ کیا ہیں"
+      ],
+      "responses": [
+        "I'm Serene — an AI mental health companion. I'm not a human therapist, but I'm here to listen, support, and care for you with full attention and zero judgment. Think of me as a safe space to talk. 💙 What's on your mind today?",
+        "I'm Serene, your AI wellness companion. I'm not a replacement for professional therapy, but I'm here 24/7 to listen, support, and help you navigate your feelings. How are you feeling right now?"
+      ]
+    }
+  ]
+}

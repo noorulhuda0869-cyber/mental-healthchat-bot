@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serene — Mental Health Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1c2128;
+    --card: #1e2530;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e6edf3;
+    --text2: #8b949e;
+    --text3: #6e7681;
+    --teal: #3fb68b;
+    --teal2: #2d8f6f;
+    --teal-glow: rgba(63,182,139,0.15);
+    --user-bg: #1a3a2e;
+    --user-border: rgba(63,182,139,0.25);
+    --bot-bg: #1e2530;
+    --accent: #58a6ff;
+    --danger: #ff6b6b;
+    --warn: #e3a94b;
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+  [data-theme="light"] {
+    --bg: #f0f4f8;
+    --bg2: #ffffff;
+    --bg3: #e8eef5;
+    --card: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+    --text: #1a2332;
+    --text2: #4a5568;
+    --text3: #718096;
+    --teal-glow: rgba(63,182,139,0.1);
+    --user-bg: #e8f5ef;
+    --user-border: rgba(45,143,111,0.3);
+    --bot-bg: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); }
+
+  /* ─── Layout ─── */
+  .app {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100vh;
+  }
+
+  /* ─── Sidebar ─── */
+  .sidebar {
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    gap: 8px;
+    overflow-y: auto;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--teal), #2d6a55);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .logo-text { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); letter-spacing: -0.3px; }
+  .logo-sub { font-size: 11px; color: var(--text3); letter-spacing: 0.5px; text-transform: uppercase; }
+
+  .sidebar-section { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 12px; margin-top: 8px; }
+
+  .sidebar-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px; border-radius: var(--radius-sm);
+    font-size: 13.5px; color: var(--text2); cursor: pointer;
+    border: none; background: transparent; width: 100%; text-align: left;
+    transition: background 0.15s, color 0.15s;
+  }
+  .sidebar-btn:hover { background: var(--bg3); color: var(--text); }
+  .sidebar-btn.active { background: var(--teal-glow); color: var(--teal); }
+  .sidebar-btn .icon { font-size: 16px; width: 20px; text-align: center; }
+
+  .emotion-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 20px; font-size: 12px;
+    font-weight: 500; margin: 4px 0;
+  }
+  .emotion-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+  .sidebar-bottom { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
+
+  /* ─── Main chat area ─── */
+  .main {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  /* ─── Header ─── */
+  .chat-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .bot-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), #1d6e56);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .bot-name { font-weight: 500; font-size: 15px; }
+  .bot-status { font-size: 12px; color: var(--teal); display: flex; align-items: center; gap: 5px; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:0.4; } }
+
+  .header-actions { display: flex; gap: 8px; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--bg3); border: 1px solid var(--border);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: var(--text2); transition: all 0.15s;
+  }
+  .icon-btn:hover { background: var(--teal-glow); border-color: var(--user-border); color: var(--teal); }
+
+  /* ─── Emotion bar ─── */
+  .emotion-bar {
+    padding: 8px 24px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+    flex-shrink: 0; flex-wrap: wrap;
+  }
+  .emotion-label { font-size: 12px; color: var(--text3); }
+  #emotion-display { font-size: 12px; color: var(--text2); font-weight: 500; }
+  #confidence-bar-wrap { flex: 1; max-width: 140px; height: 4px; background: var(--bg3); border-radius: 2px; overflow: hidden; }
+  #confidence-bar { height: 100%; background: var(--teal); width: 0%; transition: width 0.5s ease; border-radius: 2px; }
+  #confidence-label { font-size: 11px; color: var(--text3); }
+
+  /* ─── Messages ─── */
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-behavior: smooth;
+  }
+  .messages::-webkit-scrollbar { width: 4px; }
+  .messages::-webkit-scrollbar-track { background: transparent; }
+  .messages::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  .msg-row {
+    display: flex;
+    gap: 10px;
+    max-width: 680px;
+    animation: fadeUp 0.3s ease;
+  }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  .msg-row.user { align-self: flex-end; flex-direction: row-reverse; }
+  .msg-row.bot  { align-self: flex-start; }
+
+  .msg-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0; align-self: flex-end;
+  }
+  .msg-row.bot .msg-avatar { background: linear-gradient(135deg, var(--teal), #1d6e56); }
+  .msg-row.user .msg-avatar { background: var(--bg3); font-size: 13px; border: 1px solid var(--border2); }
+
+  .bubble {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    max-width: 520px;
+  }
+  .msg-row.user .bubble {
+    background: var(--user-bg);
+    border: 1px solid var(--user-border);
+    border-bottom-right-radius: 4px;
+    color: var(--text);
+  }
+  .msg-row.bot .bubble {
+    background: var(--bot-bg);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+  }
+  .msg-row.bot.crisis .bubble {
+    border-color: rgba(255,107,107,0.35);
+    background: rgba(255,107,107,0.05);
+  }
+
+  .msg-meta { font-size: 11px; color: var(--text3); margin-top: 4px; padding: 0 4px; }
+  .msg-row.user .msg-meta { text-align: right; }
+
+  /* typing indicator */
+  .typing-bubble { background: var(--bot-bg); border: 1px solid var(--border); padding: 14px 18px; border-radius: 18px; border-bottom-left-radius: 4px; }
+  .typing-dots { display: flex; gap: 4px; align-items: center; }
+  .typing-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--text3); animation: blink 1.2s infinite; }
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%,80%,100%{ transform:scale(1); opacity:0.4; } 40%{ transform:scale(1.2); opacity:1; } }
+
+  /* ─── Welcome screen ─── */
+  .welcome {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    flex: 1; padding: 40px; text-align: center; gap: 16px;
+  }
+  .welcome-icon { font-size: 52px; margin-bottom: 4px; }
+  .welcome h2 { font-family: 'DM Serif Display', serif; font-size: 28px; font-weight: 400; }
+  .welcome p { font-size: 15px; color: var(--text2); max-width: 380px; line-height: 1.7; }
+  .starters { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 420px; margin-top: 8px; }
+  .starter-btn {
+    padding: 11px 18px; border-radius: 12px;
+    background: var(--bg2); border: 1px solid var(--border2);
+    color: var(--text2); font-size: 14px; cursor: pointer;
+    text-align: left; transition: all 0.15s; font-family: inherit;
+  }
+  .starter-btn:hover { background: var(--teal-glow); border-color: var(--user-border); color: var(--teal); }
+
+  /* ─── Input area ─── */
+  .input-area {
+    padding: 16px 24px 20px;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .input-wrap {
+    display: flex; align-items: flex-end; gap: 10px;
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: 14px; padding: 10px 12px;
+    transition: border-color 0.2s;
+  }
+  .input-wrap:focus-within { border-color: var(--teal); }
+  #user-input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: var(--text); font-size: 14.5px; font-family: inherit;
+    resize: none; line-height: 1.5; max-height: 120px; min-height: 24px;
+  }
+  #user-input::placeholder { color: var(--text3); }
+  .send-btn {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--teal); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.15s; color: #fff; font-size: 16px;
+  }
+  .send-btn:hover { background: var(--teal2); transform: scale(1.05); }
+  .send-btn:disabled { background: var(--bg3); color: var(--text3); cursor: not-allowed; transform: none; }
+  .input-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding: 0 2px; }
+  .char-count { font-size: 11px; color: var(--text3); }
+  .input-hint { font-size: 11px; color: var(--text3); }
+
+  /* ─── Export modal ─── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); z-index: 100;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border2);
+    border-radius: 16px; padding: 24px; width: 340px;
+    animation: fadeUp 0.2s ease;
+  }
+  .modal h3 { font-size: 16px; margin-bottom: 16px; }
+  .modal-btns { display: flex; gap: 10px; margin-top: 16px; }
+  .modal-btn {
+    flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border2);
+    background: var(--bg3); color: var(--text); font-size: 14px;
+    cursor: pointer; transition: all 0.15s; font-family: inherit;
+  }
+  .modal-btn:hover { background: var(--teal-glow); border-color: var(--user-border); color: var(--teal); }
+  .modal-close { float: right; background: none; border: none; color: var(--text3); font-size: 18px; cursor: pointer; }
+
+  /* ─── Toast ─── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--card); border: 1px solid var(--border2);
+    padding: 10px 20px; border-radius: 10px; font-size: 13.5px;
+    opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 200;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 640px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .messages { padding: 16px; }
+  }
+
+  /* ─── Markdown-like formatting in bot messages ─── */
+  .bubble strong { font-weight: 600; }
+  .bubble br { display: block; content: ""; margin: 4px 0; }
+  .bubble .highlight { color: var(--teal); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">🌿</div>
+      <div>
+        <div class="logo-text">Serene</div>
+        <div class="logo-sub">Mental Wellness</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">Menu</div>
+    <button class="sidebar-btn active" onclick="showChat()"><span class="icon">💬</span> Chat</button>
+    <button class="sidebar-btn" onclick="showCopingTips()"><span class="icon">🧘</span> Coping Tips</button>
+    <button class="sidebar-btn" onclick="showBreathing()"><span class="icon">🌬️</span> Breathing Exercise</button>
+
+    <div class="sidebar-section" style="margin-top:16px">Mood tracker</div>
+    <div style="padding: 10px 12px;">
+      <div id="emotion-history" style="display:flex;flex-direction:column;gap:6px;"></div>
+      <div id="no-emotions" style="font-size:12px;color:var(--text3);">No emotions detected yet</div>
+    </div>
+
+    <div class="sidebar-section" style="margin-top:16px">Language</div>
+    <button class="sidebar-btn" id="lang-btn" onclick="toggleLang()"><span class="icon">🌐</span> <span id="lang-label">English</span></button>
+
+    <div class="sidebar-bottom">
+      <button class="sidebar-btn" onclick="exportChat()"><span class="icon">📥</span> Export chat</button>
+      <button class="sidebar-btn" onclick="clearChat()"><span class="icon">🗑️</span> New conversation</button>
+      <button class="sidebar-btn" onclick="toggleTheme()"><span class="icon">🌓</span> Toggle theme</button>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="main">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="header-left">
+        <div class="bot-avatar">🌿</div>
+        <div>
+          <div class="bot-name">Serene</div>
+          <div class="bot-status"><div class="status-dot"></div> Always here for you</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="exportChat()" title="Export chat">📥</button>
+        <button class="icon-btn" onclick="clearChat()" title="New chat">✨</button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme">🌓</button>
+      </div>
+    </div>
+
+    <!-- Emotion bar -->
+    <div class="emotion-bar">
+      <span class="emotion-label">Detected emotion:</span>
+      <span id="emotion-display">—</span>
+      <div id="confidence-bar-wrap"><div id="confidence-bar"></div></div>
+      <span id="confidence-label">—</span>
+    </div>
+
+    <!-- Messages -->
+    <div class="messages" id="messages">
+      <!-- Welcome screen (shown when no messages) -->
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">🌿</div>
+        <h2>Welcome to Serene</h2>
+        <p>A safe, caring space to talk about how you're feeling. I'm here to listen, support, and help — without judgment.</p>
+        <div class="starters">
+          <button class="starter-btn" onclick="sendStarter('I\'ve been feeling really anxious lately')">💭 I've been feeling really anxious lately</button>
+          <button class="starter-btn" onclick="sendStarter('I feel so stressed and overwhelmed')">😮‍💨 I feel so stressed and overwhelmed</button>
+          <button class="starter-btn" onclick="sendStarter('I need help calming down right now')">🌬️ I need help calming down right now</button>
+          <button class="starter-btn" onclick="sendStarter('میں بہت اداس ہوں')">🇵🇰 میں بہت اداس ہوں (I'm very sad)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input -->
+    <div class="input-area">
+      <div class="input-wrap">
+        <textarea
+          id="user-input"
+          placeholder="Type how you're feeling... (English or اردو)"
+          rows="1"
+          maxlength="1000"
+          onkeydown="handleKey(event)"
+          oninput="handleInput(this)"
+        ></textarea>
+        <button class="send-btn" id="send-btn" onclick="sendMessage()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+      <div class="input-footer">
+        <span class="char-count" id="char-count">0 / 1000</span>
+        <span class="input-hint">Enter to send · Shift+Enter for new line</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Export Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>📥 Export conversation</h3>
+    <p style="font-size:13.5px;color:var(--text2);margin-bottom:4px;">Download your chat history to keep or share.</p>
+    <div class="modal-btns">
+      <button class="modal-btn" onclick="doExport('json')">📄 JSON</button>
+      <button class="modal-btn" onclick="doExport('txt')">📃 Text</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── State ──────────────────────────────────────────────────────────────────
+let sessionId = localStorage.getItem('serene_session') || null;
+let messageCount = 0;
+let currentLang = 'en';
+let emotionLog = [];
+const EMOTION_COLORS = {
+  sad:       { bg:'rgba(88,166,255,0.12)', border:'rgba(88,166,255,0.3)', dot:'#58a6ff', label:'Sad 💙' },
+  anxious:   { bg:'rgba(188,140,255,0.12)', border:'rgba(188,140,255,0.3)', dot:'#bc8cff', label:'Anxious 🌿' },
+  stressed:  { bg:'rgba(227,169,75,0.12)', border:'rgba(227,169,75,0.3)', dot:'#e3a94b', label:'Stressed 🌱' },
+  angry:     { bg:'rgba(255,107,107,0.12)', border:'rgba(255,107,107,0.3)', dot:'#ff6b6b', label:'Angry 🔥' },
+  happy:     { bg:'rgba(63,182,139,0.12)', border:'rgba(63,182,139,0.3)', dot:'#3fb68b', label:'Happy 🌟' },
+  distressed:{ bg:'rgba(255,107,107,0.15)', border:'rgba(255,107,107,0.4)', dot:'#ff6b6b', label:'Distressed 💙' },
+  lonely:    { bg:'rgba(88,166,255,0.10)', border:'rgba(88,166,255,0.25)', dot:'#58a6ff', label:'Lonely 💙' },
+  neutral:   { bg:'rgba(255,255,255,0.04)', border:'rgba(255,255,255,0.08)', dot:'#8b949e', label:'Neutral ✨' },
+};
+
+// ─── Send message ────────────────────────────────────────────────────────────
+async function sendMessage() {
+  const input = document.getElementById('user-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  hideWelcome();
+  addMessage('user', text);
+  input.value = '';
+  updateCharCount('');
+  autoResize(input);
+
+  showTyping();
+  document.getElementById('send-btn').disabled = true;
+
+  try {
+    const res = await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text, session_id: sessionId })
+    });
+    const data = await res.json();
+
+    sessionId = data.session_id;
+    localStorage.setItem('serene_session', sessionId);
+
+    hideTyping();
+    document.getElementById('send-btn').disabled = false;
+
+    // Simulate typing effect
+    await typeMessage(data.response, data.emotion, data.crisis);
+
+    // Update emotion UI
+    updateEmotionBar(data.emotion, data.confidence, data.emoji);
+    trackEmotion(data.emotion);
+
+  } catch (err) {
+    hideTyping();
+    document.getElementById('send-btn').disabled = false;
+    addMessage('bot', "I'm having a small technical moment. Please try again — I'm still here for you. 💙", 'neutral');
+  }
+}
+
+// ─── Typing effect ───────────────────────────────────────────────────────────
+async function typeMessage(text, emotion, isCrisis) {
+  const row = document.createElement('div');
+  row.className = `msg-row bot${isCrisis ? ' crisis' : ''}`;
+  row.innerHTML = `
+    <div class="msg-avatar">🌿</div>
+    <div>
+      <div class="bubble" id="typing-target"></div>
+      <div class="msg-meta">${formatTime()} · Serene</div>
+    </div>`;
+  document.getElementById('messages').appendChild(row);
+  scrollToBottom();
+
+  const target = row.querySelector('#typing-target');
+  target.removeAttribute('id');
+
+  // Format the text (handle **bold** and newlines)
+  const formatted = text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n\n/g, '<br><br>')
+    .replace(/\n/g, '<br>');
+
+  // Type it out character-visible chunks
+  const words = formatted.split(' ');
+  let displayed = '';
+  for (let i = 0; i < words.length; i++) {
+    displayed += (i === 0 ? '' : ' ') + words[i];
+    target.innerHTML = displayed;
+    scrollToBottom();
+    await sleep(18 + Math.random() * 10);
+  }
+  messageCount++;
+}
+
+// ─── Add user message ────────────────────────────────────────────────────────
+function addMessage(role, text, emotion) {
+  const isUser = role === 'user';
+  const row = document.createElement('div');
+  row.className = `msg-row ${role}`;
+  row.innerHTML = isUser ? `
+    <div>
+      <div class="bubble">${escapeHtml(text)}</div>
+      <div class="msg-meta">${formatTime()} · You</div>
+    </div>
+    <div class="msg-avatar">👤</div>
+  ` : `
+    <div class="msg-avatar">🌿</div>
+    <div>
+      <div class="bubble">${text}</div>
+      <div class="msg-meta">${formatTime()} · Serene</div>
+    </div>`;
+  document.getElementById('messages').appendChild(row);
+  scrollToBottom();
+  messageCount++;
+}
+
+// ─── Emotion bar ─────────────────────────────────────────────────────────────
+function updateEmotionBar(emotion, confidence, emoji) {
+  const info = EMOTION_COLORS[emotion] || EMOTION_COLORS['neutral'];
+  document.getElementById('emotion-display').textContent = `${emoji || ''} ${info.label}`;
+  document.getElementById('confidence-bar').style.width = `${Math.round(confidence * 100)}%`;
+  document.getElementById('confidence-label').textContent = `${Math.round(confidence * 100)}% confident`;
+}
+
+function trackEmotion(emotion) {
+  if (!emotion || emotion === 'neutral') return;
+  const info = EMOTION_COLORS[emotion] || EMOTION_COLORS['neutral'];
+  const time = formatTime();
+  emotionLog.push({ emotion, time });
+
+  const container = document.getElementById('emotion-history');
+  document.getElementById('no-emotions').style.display = 'none';
+
+  const badge = document.createElement('div');
+  badge.className = 'emotion-badge';
+  badge.style.cssText = `background:${info.bg};border:1px solid ${info.border};border-radius:20px;padding:4px 10px;`;
+  badge.innerHTML = `<div class="emotion-dot" style="background:${info.dot};width:7px;height:7px;border-radius:50%;"></div>
+    <span style="font-size:12px;color:var(--text2);">${info.label}</span>
+    <span style="font-size:11px;color:var(--text3);margin-left:4px;">${time}</span>`;
+  container.insertBefore(badge, container.firstChild);
+
+  // Keep only last 5 in sidebar
+  while (container.children.length > 5) {
+    container.removeChild(container.lastChild);
+  }
+}
+
+// ─── Typing indicator ────────────────────────────────────────────────────────
+function showTyping() {
+  const el = document.createElement('div');
+  el.className = 'msg-row bot';
+  el.id = 'typing-row';
+  el.innerHTML = `
+    <div class="msg-avatar">🌿</div>
+    <div class="typing-bubble">
+      <div class="typing-dots"><span></span><span></span><span></span></div>
+    </div>`;
+  document.getElementById('messages').appendChild(el);
+  scrollToBottom();
+}
+function hideTyping() {
+  const el = document.getElementById('typing-row');
+  if (el) el.remove();
+}
+
+// ─── Conversation starters ───────────────────────────────────────────────────
+function sendStarter(text) {
+  document.getElementById('user-input').value = text;
+  sendMessage();
+}
+
+// ─── Special sidebar actions ─────────────────────────────────────────────────
+function showCopingTips() {
+  sendStarter('What are some coping strategies I can use?');
+}
+function showBreathing() {
+  sendStarter('Help me with a breathing exercise to calm down');
+}
+function showChat() {
+  document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+  event.target.closest('.sidebar-btn').classList.add('active');
+}
+
+// ─── Export ──────────────────────────────────────────────────────────────────
+function exportChat() {
+  if (!sessionId) { showToast('No conversation to export yet.'); return; }
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+async function doExport(fmt) {
+  closeModal();
+  try {
+    const res = await fetch('/export', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: sessionId, format: fmt })
+    });
+    const data = await res.json();
+    const blob = new Blob([data.content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = data.filename; a.click();
+    URL.revokeObjectURL(url);
+    showToast('Chat exported successfully!');
+  } catch (e) {
+    showToast('Export failed. Please try again.');
+  }
+}
+
+// ─── Clear chat ──────────────────────────────────────────────────────────────
+async function clearChat() {
+  if (sessionId) {
+    await fetch('/clear', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: sessionId })
+    });
+  }
+  sessionId = null;
+  localStorage.removeItem('serene_session');
+  messageCount = 0;
+  emotionLog = [];
+  document.getElementById('messages').innerHTML = document.querySelector('.welcome').outerHTML === '' ? '' : '';
+
+  // Re-add welcome
+  const msgs = document.getElementById('messages');
+  msgs.innerHTML = `
+    <div class="welcome" id="welcome">
+      <div class="welcome-icon">🌿</div>
+      <h2>Welcome to Serene</h2>
+      <p>A safe, caring space to talk about how you're feeling. I'm here to listen, support, and help — without judgment.</p>
+      <div class="starters">
+        <button class="starter-btn" onclick="sendStarter('I\\'ve been feeling really anxious lately')">💭 I've been feeling really anxious lately</button>
+        <button class="starter-btn" onclick="sendStarter('I feel so stressed and overwhelmed')">😮‍💨 I feel so stressed and overwhelmed</button>
+        <button class="starter-btn" onclick="sendStarter('I need help calming down right now')">🌬️ I need help calming down right now</button>
+        <button class="starter-btn" onclick="sendStarter('میں بہت اداس ہوں')">🇵🇰 میں بہت اداس ہوں (I'm very sad)</button>
+      </div>
+    </div>`;
+  document.getElementById('emotion-display').textContent = '—';
+  document.getElementById('confidence-bar').style.width = '0%';
+  document.getElementById('confidence-label').textContent = '—';
+  document.getElementById('emotion-history').innerHTML = '';
+  document.getElementById('no-emotions').style.display = 'block';
+  showToast('Conversation cleared.');
+}
+
+// ─── Theme ───────────────────────────────────────────────────────────────────
+function toggleTheme() {
+  const isDark = !document.documentElement.hasAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  if (isDark) document.documentElement.setAttribute('data-theme', 'light');
+  else document.documentElement.removeAttribute('data-theme');
+  localStorage.setItem('serene_theme', isDark ? 'light' : 'dark');
+}
+
+// ─── Language toggle ─────────────────────────────────────────────────────────
+function toggleLang() {
+  currentLang = currentLang === 'en' ? 'ur' : 'en';
+  document.getElementById('lang-label').textContent = currentLang === 'en' ? 'English' : 'اردو';
+  const placeholder = currentLang === 'en'
+    ? 'Type how you\'re feeling... (English or اردو)'
+    : 'آپ کیسا محسوس کر رہے ہیں؟ لکھیں...';
+  document.getElementById('user-input').placeholder = placeholder;
+  if (currentLang === 'ur') document.getElementById('user-input').setAttribute('dir', 'rtl');
+  else document.getElementById('user-input').removeAttribute('dir');
+}
+
+// ─── Helpers ─────────────────────────────────────────────────────────────────
+function hideWelcome() {
+  const w = document.getElementById('welcome');
+  if (w) w.remove();
+}
+function scrollToBottom() {
+  const m = document.getElementById('messages');
+  m.scrollTop = m.scrollHeight;
+}
+function formatTime() {
+  return new Date().toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit', hour12:true });
+}
+function escapeHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+function handleInput(el) {
+  autoResize(el);
+  updateCharCount(el.value);
+}
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+function updateCharCount(val) {
+  document.getElementById('char-count').textContent = `${val.length} / 1000`;
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ─── Init ─────────────────────────────────────────────────────────────────────
+(function init() {
+  // Restore theme
+  const theme = localStorage.getItem('serene_theme');
+  if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+})();
+</script>
+</body>
+</html>
