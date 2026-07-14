@@ -2,8 +2,6 @@
 
 Serene is a modern AI-powered Mental Health Companion that provides a safe and supportive space for users to express their emotions. The application features a clean chat interface, emotion detection, mood tracking, multilingual support, dark/light theme, and chat export functionality.
 
----
-
 ## ✨ Features
 
 - 💬 Interactive AI Chat Interface
@@ -116,3 +114,4 @@ BS Computer Science Student
 Superior University Lahore
 
 
+# mental-healthchat-bot
